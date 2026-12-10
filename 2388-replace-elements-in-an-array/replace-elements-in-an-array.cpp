@@ -1,0 +1,18 @@
+class Solution {
+public:
+    vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
+        unordered_map<int,int>mp;
+        for(int i=0; i<nums.size(); i++) mp[nums[i]]=i;
+
+        for(int i=0; i<operations.size(); i++){
+            if(mp.count(operations[i][0])){
+                int idx=mp[operations[i][0]];
+                nums[idx]=operations[i][1];
+                //1 0 
+                //3 0
+                mp[operations[i][1]]=idx;
+            }
+        }
+        return nums;
+    }
+};
