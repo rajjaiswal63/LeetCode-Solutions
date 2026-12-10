@@ -4,7 +4,7 @@ public:
         int freq[26] = {};
 
         for (char ch : s) {
-            ++freq[ch - 'a'];
+            freq[ch - 'a']++;
         }
 
         for (int i = 0; i < s.size(); ++i) {
