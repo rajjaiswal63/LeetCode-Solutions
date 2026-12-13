@@ -1,12 +1,15 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int n=prices.size(), minBhai=INT_MAX, maxProfit=INT_MIN;
-        
-        for(int x:prices){
-            if(x<minBhai) minBhai=x;
-            maxProfit=max(maxProfit,x-minBhai);
+        int maxPro=0;
+        int minPri=INT_MAX;
+
+        for(int currentPri:prices){
+
+            minPri=min(minPri,currentPri);
+
+            maxPro=max(maxPro,(currentPri-minPri));
         }
-        return maxProfit;
+        return maxPro;
     }
 };
