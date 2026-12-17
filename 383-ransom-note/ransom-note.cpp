@@ -1,19 +1,15 @@
 class Solution {
 public:
     bool canConstruct(string ransomNote, string magazine) {
-        unordered_map<char,int>mp;
-        for(auto x:magazine) mp[x]++;
+        int i=0,j=0;
+        sort(magazine.begin(),magazine.end());
+        sort(ransomNote.begin(),ransomNote.end());
 
-        int i=0;
-        while(i<ransomNote.size()){
-            char x=ransomNote[i];
-            if(mp.count(x)){
-                mp[x]--;
-                i++;
-                if(mp[x]==0) mp.erase(x); 
-            }
-            else return false;
+        while(i<ransomNote.size() and j<magazine.size()){
+            if(ransomNote[i]==magazine[j]){i++; j++;}
+            else j++;
         }
-        return true;
+        if(i==ransomNote.size()) return true;
+        return false;
     }
 };
