@@ -1,15 +1,19 @@
 class Solution {
 public:
     bool canConstruct(string ransomNote, string magazine) {
-        int i=0,j=0;
-        sort(magazine.begin(),magazine.end());
-        sort(ransomNote.begin(),ransomNote.end());
+        int freq[26] = {0};
 
-        while(i<ransomNote.size() and j<magazine.size()){
-            if(ransomNote[i]==magazine[j]){i++; j++;}
-            else j++;
+        for(char ch : magazine) {
+            freq[ch - 'a']++;
         }
-        if(i==ransomNote.size()) return true;
-        return false;
+
+        for(char ch : ransomNote) {
+            if(freq[ch - 'a'] == 0)
+                return false;
+
+            freq[ch - 'a']--;
+        }
+
+        return true;
     }
 };
